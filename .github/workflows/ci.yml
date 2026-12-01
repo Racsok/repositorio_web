@@ -30,3 +30,6 @@ jobs:
 
       - name: Compilar sitio estático (Build)
         run: npm run build
+
+      - name: Probar contenido generado (proyectos, i18n y CV)
+        run: npm test

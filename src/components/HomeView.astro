@@ -22,7 +22,7 @@ const projects = allProjects.sort((a, b) => a.data.order - b.data.order);
     <p>{t['hero.subtitle']}</p>
     <div class="hero-actions">
       <a href="/cv.pdf" target="_blank" class="btn primary">{t['cv.download']}</a>
-      <a href="https://github.com/tu-usuario" target="_blank" class="btn secondary">GitHub</a>
+      <a href="https://github.com/Racsok" target="_blank" class="btn secondary">GitHub</a>
     </div>
   </section>
   
@@ -41,7 +41,15 @@ const projects = allProjects.sort((a, b) => a.data.order - b.data.order);
       {projects.map((project) => (
         <article class="card">
           <h4>{project.data.title}</h4>
+          {project.data.role && <p class="role">{project.data.role}</p>}
           <p>{project.data.description}</p>
+          {project.data.highlights.length > 0 && (
+            <ul class="highlights">
+              {project.data.highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+          )}
           <div class="tags">
             {project.data.tags.map((tag) => (
               <span class="tag">{tag}</span>
@@ -163,6 +171,24 @@ const projects = allProjects.sort((a, b) => a.data.order - b.data.order);
     color: var(--text-secondary);
     font-size: 0.9rem;
     margin-bottom: 1rem;
+  }
+
+  .card p.role {
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-family: monospace;
+    margin-bottom: 0.6rem;
+  }
+
+  .highlights {
+    margin: 0 0 1rem 1rem;
+    padding: 0;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+  }
+
+  .highlights li {
+    margin-bottom: 0.3rem;
   }
 
   .tags {
