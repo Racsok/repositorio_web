@@ -4,5 +4,8 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist"
-  }
+  },
+  // Obligatorio para que `wrangler preview` funcione en los Pull Requests.
+  // Al ser un sitio estático, no hay bindings ni variables propias de preview.
+  "previews": {}
 }
